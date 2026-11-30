@@ -20,5 +20,10 @@
     <a class="btn" href="{% url 'establishments:establishment_delete' establishment.pk %}">Delete</a>
 </p>
 {% endif %}
+{% if not is_admin %}
+<form method="post" action="{% url 'favorites:add_establishment' establishment.pk %}">
+    {% csrf_token %}<button class="btn" type="submit">&#9734; Save to Favorites</button>
+</form>
+{% endif %}
 <p><a href="{% url 'establishments:establishment_list' %}">&larr; Back to list</a></p>
 {% endblock %}

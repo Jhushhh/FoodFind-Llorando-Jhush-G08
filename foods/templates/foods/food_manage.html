@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Manage Food - FoodFind{% endblock %}
+{% block content %}
+<h2>Manage Food Items</h2>
+<p><a class="btn" href="{% url 'foods:food_create' %}">+ Add Food Item</a></p>
+<form method="get">
+    <label for="establishment">Filter by establishment</label>
+    <select name="establishment" id="establishment" onchange="this.form.submit()">
+        <option value="">All establishments</option>
+        {% for e in establishments %}<option value="{{ e.pk }}" {% if selected == e.pk|stringformat:"s" %}selected{% endif %}>{{ e.name }}</option>{% endfor %}
+    </select>
+</form>
+{% if foods %}
+<table>
+    <tr><th>Food</th><th>Establishment</th><th>Category</th><th>Price</th><th>Available</th><th></th></tr>
+    {% for f in foods %}
+    <tr>
+        <td>{{ f.name }}</td><td>{{ f.establishment.name }}</td><td>{{ f.category.name }}</td>
+        <td>&#8369;{{ f.price }}</td><td>{{ f.is_available|yesno:"Yes,No" }}</td>
+        <td><a href="{% url 'foods:food_update' f.pk %}">Edit</a> | <a href="{% url 'foods:food_delete' f.pk %}">Delete</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}<p>No food items yet.</p>{% endif %}
+{% endblock %}

@@ -30,9 +30,14 @@
             <a href="{% url 'dashboard' %}">Dashboard</a>
             {% if user.profile.role == 'admin' %}
                 <a href="{% url 'establishments:establishment_list' %}">Establishments</a>
+                <a href="{% url 'foods:food_manage' %}">Food Items</a>
                 <a href="{% url 'establishments:category_list' %}">Categories</a>
             {% else %}
+                <a href="{% url 'foods:food_list' %}">Browse Food</a>
+                <a href="{% url 'foods:budget_guide' %}">Budget Guide</a>
                 <a href="{% url 'establishments:establishment_list' %}">Places</a>
+                <a href="{% url 'foods:history_list' %}">History</a>
+                <a href="{% url 'favorites:favorite_list' %}">Favorites</a>
             {% endif %}
             <a href="{% url 'profile' %}">My Profile</a>
             <form method="post" action="{% url 'logout' %}">

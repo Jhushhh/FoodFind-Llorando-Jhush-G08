@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Budget Guide - FoodFind{% endblock %}
+{% block content %}
+<h2>Budget Guide</h2>
+<p>Enter how much you can spend on one meal. We list everything you can afford, closest to your budget first.</p>
+<form method="get">
+    {% for field in form %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}{{ field.errors }}
+    {% endfor %}
+    <button class="btn" type="submit">Find Meals</button>
+</form>
+{% if foods is not None %}
+    <h3>Meals within &#8369;{{ form.cleaned_data.budget }} ({{ foods|length }})</h3>
+    {% if foods %}
+        {% include "foods/_food_table.html" %}
+    {% else %}
+        <p>No meals found within that budget.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}
