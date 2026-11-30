@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ food.name }} - FoodFind{% endblock %}
+{% block content %}
+<h2>{{ food.name }}</h2>
+<p><strong>Price:</strong> &#8369;{{ food.price }}</p>
+<p><strong>Category:</strong> {{ food.category.name }}</p>
+<p><strong>Description:</strong> {{ food.description|default:"-" }}</p>
+<p><strong>Establishment:</strong> <a href="{% url 'establishments:establishment_detail' food.establishment.pk %}">{{ food.establishment.name }}</a> ({{ food.establishment.location }})</p>
+<p><strong>Price last updated:</strong> {{ food.updated_at|date:"M d, Y" }}</p>
+{% if is_admin %}<p><a class="btn" href="{% url 'foods:food_update' food.pk %}">Edit</a></p>{% endif %}
+<p><a href="{% url 'foods:food_list' %}">&larr; Back to Browse</a></p>
+{% endblock %}
