@@ -19,6 +19,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "accounts",
     "establishments",
+    "foods",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

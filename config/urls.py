@@ -7,6 +7,7 @@ urlpatterns = [
     path("django-admin/", admin.site.urls),
     path("", include("accounts.urls")),
     path("", include("establishments.urls")),
+    path("foods/", include("foods.urls")),
 ]
 
 if settings.DEBUG:
