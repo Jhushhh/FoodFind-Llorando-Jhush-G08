@@ -1,0 +1,18 @@
+<table>
+    <tr><th>Food</th><th>Category</th><th>Price</th><th>Establishment</th><th></th></tr>
+    {% for f in foods %}
+    <tr>
+        <td><a href="{% url 'foods:food_detail' f.pk %}">{{ f.name }}</a></td>
+        <td>{{ f.category.name }}</td>
+        <td>&#8369;{{ f.price }}</td>
+        <td><a href="{% url 'establishments:establishment_detail' f.establishment.pk %}">{{ f.establishment.name }}</a></td>
+        <td>
+            {% if not is_admin %}
+            <form method="post" action="{% url 'favorites:add_food' f.pk %}" style="display:inline">
+                {% csrf_token %}<button type="submit">&#9734; Save</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>

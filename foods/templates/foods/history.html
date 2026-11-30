@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Search History - FoodFind{% endblock %}
+{% block content %}
+<h2>My Search History</h2>
+{% if searches %}
+<table>
+    <tr><th>When</th><th>Keyword</th><th>Category</th><th>Budget / Max price</th><th></th></tr>
+    {% for s in searches %}
+    <tr>
+        <td>{{ s.searched_at|date:"M d, Y H:i" }}</td>
+        <td>{{ s.keyword|default:"-" }}</td>
+        <td>{{ s.category.name|default:"-" }}</td>
+        <td>{% if s.max_budget %}&#8369;{{ s.max_budget }}{% else %}-{% endif %}</td>
+        <td><form method="post" action="{% url 'foods:history_delete' s.pk %}" style="display:inline">{% csrf_token %}<button type="submit">Delete</button></form></td>
+    </tr>
+    {% endfor %}
+</table>
+<form method="post" action="{% url 'foods:history_clear' %}">{% csrf_token %}<button class="btn" type="submit">Clear all</button></form>
+{% else %}<p>You have no saved searches yet.</p>{% endif %}
+{% endblock %}

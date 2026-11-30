@@ -73,8 +73,7 @@ def budget_guide(request):
                 SearchHistory.objects.create(user=request.user, max_budget=budget)
         else:
             messages.error(request, "Enter a budget of at least PHP 1.")
-    return render(request, "foods/budget_guide.html", {"form": form, "foods": foods})
-
+    return render(request, "foods/budget_guide.html", {"form": form, "foods": foods, "is_admin": _is_admin(request.user)})
 
 # ---------- Food items CRUD (admin only) ----------
 @admin_only
