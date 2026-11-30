@@ -20,6 +20,7 @@ INSTALLED_APPS = [
     "accounts",
     "establishments",
     "foods",
+    "favorites",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
