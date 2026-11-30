@@ -37,6 +37,7 @@
                 <a href="{% url 'foods:budget_guide' %}">Budget Guide</a>
                 <a href="{% url 'establishments:establishment_list' %}">Places</a>
                 <a href="{% url 'foods:history_list' %}">History</a>
+                <a href="{% url 'favorites:favorite_list' %}">Favorites</a>
             {% endif %}
             <a href="{% url 'profile' %}">My Profile</a>
             <form method="post" action="{% url 'logout' %}">
