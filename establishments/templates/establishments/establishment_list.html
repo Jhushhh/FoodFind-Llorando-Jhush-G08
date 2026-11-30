@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Establishments - FoodFind{% endblock %}
+{% block content %}
+<h2>Food Establishments</h2>
+<form method="get">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search name or location">
+    <button class="btn" type="submit">Search</button>
+    {% if q %}<a href="{% url 'establishments:establishment_list' %}">Clear</a>{% endif %}
+</form>
+{% if is_admin %}
+<p>
+    <a class="btn" href="{% url 'establishments:establishment_create' %}">+ Add Establishment</a>
+    <a class="btn" href="{% url 'establishments:category_list' %}">Manage Categories</a>
+</p>
+{% endif %}
+{% if establishments %}
+<table>
+    <tr><th>Name</th><th>Location</th>{% if is_admin %}<th>Status</th><th>Active</th>{% endif %}<th></th></tr>
+    {% for e in establishments %}
+    <tr>
+        <td>{{ e.name }}</td>
+        <td>{{ e.location }}</td>
+        {% if is_admin %}<td>{{ e.get_verification_status_display }}</td><td>{{ e.is_active|yesno:"Yes,No" }}</td>{% endif %}
+        <td><a href="{% url 'establishments:establishment_detail' e.pk %}">View</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No establishments found.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Categories - FoodFind{% endblock %}
+{% block content %}
+<h2>Food Categories</h2>
+<p><a class="btn" href="{% url 'establishments:category_create' %}">+ Add Category</a></p>
+{% if categories %}
+<table>
+    <tr><th>Name</th><th>Description</th><th></th></tr>
+    {% for c in categories %}
+    <tr>
+        <td>{{ c.name }}</td><td>{{ c.description|default:"-" }}</td>
+        <td><a href="{% url 'establishments:category_update' c.pk %}">Edit</a> |
+            <a href="{% url 'establishments:category_delete' c.pk %}">Delete</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}<p>No categories yet.</p>{% endif %}
+{% endblock %}

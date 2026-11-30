@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ establishment.name }} - FoodFind{% endblock %}
+{% block content %}
+<h2>{{ establishment.name }}</h2>
+<p><strong>Location:</strong> {{ establishment.location }}</p>
+<p><strong>Contact:</strong> {{ establishment.contact_number|default:"-" }}</p>
+<p><strong>Description:</strong> {{ establishment.description|default:"-" }}</p>
+{% if is_admin %}
+<p><strong>Status:</strong> {{ establishment.get_verification_status_display }}
+   {% if establishment.verified_by %}(verified by {{ establishment.verified_by.username }}){% endif %}<br>
+   <strong>Active:</strong> {{ establishment.is_active|yesno:"Yes,No" }}<br>
+   <strong>Added by:</strong> {{ establishment.created_by.username }}</p>
+<p>
+    {% if not establishment.is_verified %}
+    <form method="post" action="{% url 'establishments:establishment_verify' establishment.pk %}" style="display:inline">
+        {% csrf_token %}<button class="btn" type="submit">Verify</button>
+    </form>
+    {% endif %}
+    <a class="btn" href="{% url 'establishments:establishment_update' establishment.pk %}">Edit</a>
+    <a class="btn" href="{% url 'establishments:establishment_delete' establishment.pk %}">Delete</a>
+</p>
+{% endif %}
+<p><a href="{% url 'establishments:establishment_list' %}">&larr; Back to list</a></p>
+{% endblock %}
