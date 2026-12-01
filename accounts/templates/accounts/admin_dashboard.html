@@ -9,7 +9,9 @@
     Admins: <strong>{{ total_admins }}</strong>
 </p>
 <ul>
-    <li>Manage establishments and food listings (coming soon)</li>
+    <li><a href="{% url 'establishments:establishment_list' %}">Manage establishments</a></li>
+    <li><a href="{% url 'foods:food_manage' %}">Manage food items</a></li>
+    <li><a href="{% url 'establishments:category_list' %}">Manage categories</a></li>
     <li><a href="{% url 'admin:index' %}">Django admin site</a></li>
 </ul>
 <h3>Registered Users</h3>

@@ -4,8 +4,10 @@
 <h2>Student Dashboard</h2>
 <p>Welcome, {{ user.first_name }} {{ user.last_name }}!</p>
 <ul>
-    <li>Browse campus food (coming soon)</li>
-    <li>Budget guide (coming soon)</li>
+    <li><a href="{% url 'foods:food_list' %}">Browse &amp; search campus food</a></li>
+    <li><a href="{% url 'foods:budget_guide' %}">Budget guide</a></li>
+    <li><a href="{% url 'establishments:establishment_list' %}">Food establishments</a></li>
+    <li><a href="{% url 'foods:history_list' %}">My search history</a></li>
     <li><a href="{% url 'favorites:favorite_list' %}">My favorites</a></li>
     <li><a href="{% url 'profile' %}">View my profile</a></li>
 </ul>
