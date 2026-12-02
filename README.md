@@ -43,5 +43,11 @@ Open http://127.0.0.1:8000/ . Students register at `/register/`.
 | /establishments/ | logged-in users (students see verified only) |
 | /establishments/add/, /foods/manage/, /categories/ | admin only |
 
+## Running the tests
+```bash
+python manage.py test
+```
+This runs the automated tests for accounts, establishments, foods and favorites. Run one app only with `python manage.py test foods`.
+
 ## Git workflow
 `main` (stable, changes by pull request only) ← `develop` ← `feature/*` branches, each merged by pull request.

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Page not found - FoodFind{% endblock %}
+{% block content %}
+<h2>404 - Page Not Found</h2>
+<p>The page or record you are looking for does not exist or you cannot access it.</p>
+<a class="btn" href="{% url 'home' %}">Go to home</a>
+{% endblock %}

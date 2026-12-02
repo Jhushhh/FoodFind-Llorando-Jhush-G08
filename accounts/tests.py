@@ -10,7 +10,7 @@ class AccountTests(TestCase):
 
     def test_register_hashes_password_and_makes_student(self):
         data = {"first_name": "A", "last_name": "B", "username": "newuser", "email": "new@example.com",
-                "contact_number": "0917", "password1": "StrongPass123!", "password2": "StrongPass123!"}
+                "contact_number": "09171234567", "password1": "StrongPass123!", "password2": "StrongPass123!"}
         r = self.client.post(reverse("register"), data)
         self.assertRedirects(r, reverse("login"))
         u = User.objects.get(username="newuser")
@@ -60,10 +60,10 @@ class AccountTests(TestCase):
     def test_profile_update_only_own(self):
         self.client.login(username="stud", password="StrongPass123!")
         r = self.client.post(reverse("profile_edit"), {"first_name": "New", "last_name": "Name",
-                             "email": "stud@example.com", "contact_number": "09999"})
+                             "email": "stud@example.com", "contact_number": "09991234567"})
         self.assertRedirects(r, reverse("profile"))
         self.student.refresh_from_db()
         self.assertEqual(self.student.first_name, "New")
-        self.assertEqual(self.student.profile.contact_number, "09999")
+        self.assertEqual(self.student.profile.contact_number, "09991234567")
         self.admin.refresh_from_db()
         self.assertNotEqual(self.admin.first_name, "New")

@@ -9,7 +9,7 @@
         nav { background: #8a242b; padding: 10px 20px; color: #fff; }
         nav a, nav button { color: #fff; margin-right: 15px; text-decoration: none; background: none; border: none; font-size: 16px; cursor: pointer; }
         nav form { display: inline; }
-        .container { max-width: 900px; margin: 20px auto; background: #fff; padding: 20px; border: 1px solid #ddd; }
+        .container { max-width: 900px; margin: 20px auto; background: #fff; padding: 20px; border: 1px solid #ddd; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
         .messages { list-style: none; padding: 0; }
         .messages li { padding: 8px 12px; margin-bottom: 8px; border: 1px solid; }
         .messages .success { background: #e6f4ea; border-color: #2e7d32; color: #2e7d32; }
@@ -18,8 +18,15 @@
         label { display: block; margin-top: 10px; font-weight: bold; }
         input[type=text], input[type=number], input[type=email], input[type=password], input[type=file], select, textarea { width: 95%; padding: 6px; }
         button.btn, a.btn { display: inline-block; margin-top: 15px; padding: 8px 16px; background: #8a242b; color: #fff; border: none; text-decoration: none; cursor: pointer; }
-        table { border-collapse: collapse; width: 100%; }
-        th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
+                table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #f3e9ea; }
+        tr:nth-child(even) td { background: #fafafa; }
+        h2 { color: #8a242b; margin-top: 0; }
+        a { color: #8a242b; }
+        nav a:hover, nav button:hover { text-decoration: underline; }
+        ul { line-height: 1.7; }
+        @media (max-width: 600px) { .container { margin: 10px; padding: 12px; } table { display: block; overflow-x: auto; } }
         .helptext { color: #666; font-size: 12px; display: block; }
     </style>
 </head>

@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
+from django.db import IntegrityError, transaction
 
 from accounts.decorators import role_required
 from accounts.models import Profile
@@ -31,7 +32,11 @@ def favorite_list(request):
 @require_POST
 def add_food(request, pk):
     food = get_object_or_404(visible_foods(), pk=pk)
-    _, created = Favorite.objects.get_or_create(user=request.user, food=food)
+    try:
+        with transaction.atomic():
+            _, created = Favorite.objects.get_or_create(user=request.user, food=food)
+    except IntegrityError:
+        created = False
     messages.success(request, f'"{food.name}" saved to your favorites.' if created
                      else f'"{food.name}" is already in your favorites.')
     return _back(request)

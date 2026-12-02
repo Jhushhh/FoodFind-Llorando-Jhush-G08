@@ -4,6 +4,7 @@ from django.db.models import ProtectedError, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
+from django.db import transaction
 
 from accounts.decorators import role_required
 from accounts.models import Profile
@@ -95,10 +96,11 @@ def establishment_delete(request, pk):
 @require_POST
 def establishment_verify(request, pk):
     establishment = get_object_or_404(Establishment, pk=pk)
-    establishment.verification_status = Establishment.STATUS_VERIFIED
-    establishment.verified_by = request.user
-    establishment.verified_at = timezone.now()
-    establishment.save()
+    with transaction.atomic():
+        establishment.verification_status = Establishment.STATUS_VERIFIED
+        establishment.verified_by = request.user
+        establishment.verified_at = timezone.now()
+        establishment.save()
     messages.success(request, f'"{establishment.name}" is now verified and visible to students.')
     return redirect("establishments:establishment_detail", pk=pk)
 

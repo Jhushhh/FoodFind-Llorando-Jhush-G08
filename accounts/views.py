@@ -22,7 +22,7 @@ def register(request):
     if request.method == "POST":
         form = RegisterForm(request.POST)
         if form.is_valid():
-            form.save()  # password is hashed by Django's UserCreationForm
+            form.save() 
             messages.success(request, "Account created successfully. You can now log in.")
             return redirect("login")
         messages.error(request, "Please fix the errors below.")
@@ -70,7 +70,6 @@ def student_dashboard(request):
 
 @login_required
 def profile_view(request):
-    # Always the logged-in user's own profile; no user id in the URL.
     return render(request, "accounts/profile.html", {"profile": request.user.profile})
 
 
