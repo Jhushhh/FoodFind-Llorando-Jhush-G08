@@ -25,6 +25,10 @@ class EstablishmentForm(forms.ModelForm):
         model = Establishment
         fields = ("name", "location", "contact_number", "description", "is_active")
 
+    def validate_unique(self):
+        """Duplicates are checked in clean() (case-insensitive) with one clear message."""
+        pass
+
     def clean_contact_number(self):
         number = self.cleaned_data.get("contact_number", "").strip()
         if number and not re.fullmatch(r"[0-9+\-\s()]{7,20}", number):
