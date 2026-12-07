@@ -3,6 +3,26 @@
 Full-stack Django (templates) with PostgreSQL (Supabase).
 Course: IM2 – Project Development 2 · Student: Jhush D. Llorando · CIT-U
 
+## Deployment
+**Live site:** https://foodfind-llorando-jhush-g08.onrender.com/
+
+### Test accounts (test passwords only)
+| Role | Username | Password |
+|---|---|---|
+| Admin | admin | admin |
+| Student | student1 | samplestudent123 |
+
+### Deployment steps (Render + Supabase)
+1. Push the code to `main` on GitHub.
+2. On Render: New, then Web Service, connect this repository, branch `main`.
+3. Build command: `pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate`
+4. Start command: `gunicorn config.wsgi:application`
+5. Add environment variables: `PYTHON_VERSION`, `DEBUG=False`, `SECRET_KEY`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_SSLMODE=require`, `ALLOWED_HOSTS`.
+6. Set the Health Check Path to `/login/`, then deploy.
+7. Render adds the site's own host to `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` automatically. WhiteNoise serves the static files.
+
+The free instance sleeps when unused, so the first load may take about a minute.
+
 ## Core feature: Food Directory with Budget Guide
 Admins build the food directory; students browse it and find meals that fit their budget.
 
@@ -31,23 +51,3 @@ copy .env.example .env         # Mac/Linux: cp .env.example .env  -> fill in you
 python manage.py migrate
 python manage.py createsuperuser   # this account gets the Admin role
 python manage.py runserver
-```
-Open http://127.0.0.1:8000/ . Students register at `/register/`.
-
-## Main pages
-| URL | Who |
-|---|---|
-| /register/, /login/, /dashboard/, /profile/ | PD1 account features |
-| /foods/, /foods/budget/, /foods/history/ | logged-in users (history: student only) |
-| /favorites/ | student only |
-| /establishments/ | logged-in users (students see verified only) |
-| /establishments/add/, /foods/manage/, /categories/ | admin only |
-
-## Running the tests
-```bash
-python manage.py test
-```
-This runs the automated tests for accounts, establishments, foods and favorites. Run one app only with `python manage.py test foods`.
-
-## Git workflow
-`main` (stable, changes by pull request only) ← `develop` ← `feature/*` branches, each merged by pull request.
